@@ -7,8 +7,11 @@ import {
   ShowerHead,
 } from "lucide-react";
 
+import Link from "next/link";
+
 export default function HomePage() {
   return (
+    
     <main className="min-h-screen bg-white">
       {/* HEADER */}
       <header className="border-b bg-white">
@@ -21,15 +24,25 @@ export default function HomePage() {
           </div>
 
           <nav className="hidden md:flex gap-8 text-gray-700">
-            <a href="#" className="hover:text-green-600">
+            <Link
+              href="/locais"
+              className="hover:text-green-600"
+            >
+
               Explorar
-            </a>
-            <a href="#" className="hover:text-green-600">
+            </Link>
+            <Link
+              href="/cadastrar"
+              className="hover:text-green-600"
+            >
               Cadastrar Local
-            </a>
-            <a href="#" className="hover:text-green-600">
+            </Link>
+            <Link
+              href="/login"
+              className="hover:text-green-600"
+            >
               Entrar
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
@@ -66,9 +79,12 @@ export default function HomePage() {
                 />
               </div>
 
-              <button className="rounded-xl bg-green-600 px-8 py-3 font-semibold text-white transition hover:bg-green-700">
+              <Link
+                href="/locais"
+                className="rounded-xl bg-green-600 px-8 py-3 font-semibold text-white transition hover:bg-green-700"
+              >
                 Buscar Locais
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -126,17 +142,20 @@ export default function HomePage() {
 
           <div className="grid gap-8 md:grid-cols-3">
             {[
-              {
+              { 
+                id: 1,
                 nome: "Chácara do João",
                 cidade: "São Roque - SP",
                 valor: "R$ 45/noite",
               },
-              {
+              { 
+                id: 2,
                 nome: "Camping Serra Azul",
                 cidade: "Campos do Jordão - SP",
                 valor: "R$ 60/noite",
               },
-              {
+              { 
+                id: 3,
                 nome: "Fazenda Horizonte",
                 cidade: "Atibaia - SP",
                 valor: "R$ 50/noite",
@@ -162,9 +181,12 @@ export default function HomePage() {
                       {local.valor}
                     </span>
 
-                    <button className="rounded-lg bg-green-600 px-4 py-2 text-white">
+                    <Link
+                      href={`/locais/${local.id}`}
+                      className="rounded-lg bg-green-600 px-4 py-2 text-white"
+                    >
                       Ver Local
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -185,9 +207,12 @@ export default function HomePage() {
             a receber viajantes.
           </p>
 
-          <button className="mt-8 rounded-xl bg-white px-8 py-4 font-semibold text-green-600">
+          <Link
+            href="/cadastrar"
+            className="mt-8 inline-block rounded-xl bg-white px-8 py-4 font-semibold text-green-600"
+          >
             Cadastrar Meu Espaço
-          </button>
+          </Link>
         </div>
       </section>
 
